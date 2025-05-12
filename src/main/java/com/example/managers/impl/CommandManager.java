@@ -1,0 +1,51 @@
+package com.example.managers.impl;
+
+import com.example.commands.Command;
+import com.example.commands.ParameterizedCommand;
+import com.example.commands.ParameterlessCommand;
+import java.util.HashMap;
+import java.util.Map;
+
+public class CommandManager {
+    private final HashMap<String, Command> commands;
+
+    public CommandManager(HashMap<String, Command> commands) {
+        this.commands = commands;
+    }
+
+    public void register(String name, Command command) {
+        commands.put(name, command);
+    }
+
+    public void executeCommand(String input) {
+        if (input == null || input.trim().isEmpty()) {
+            System.out.println("Пожалуйста, введите команду");
+            return;
+        }
+
+        String[] parts = input.trim().split("\\s+", 2);
+        String commandName = parts[0];
+        String[] args = new String[0];
+
+        if (parts.length > 1) {
+            args = parts[1].trim().split("\\s+");
+        }
+
+        Command command = commands.get(commandName);
+
+        if (command == null) {
+            System.out.println("Неизвестная команда: " + commandName);
+        } else if (command instanceof ParameterizedCommand) {
+            ((ParameterizedCommand) command).execute(args);
+        } else if (command instanceof ParameterlessCommand) {
+            ((ParameterlessCommand) command).execute();
+        } else {
+            System.out.println("Ошибка: команда не может быть выполнена");
+        }
+    }
+
+
+    public Map<String, Command> getCommands() {
+        return commands;
+    }
+}
