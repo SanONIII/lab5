@@ -17,11 +17,14 @@ C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\commands\impl\ShowComm
 C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\commands\impl\UpdateCommand.java
 C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\commands\ParameterizedCommand.java
 C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\commands\ParameterlessCommand.java
+C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\dao\MoviesDAO.java
 C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\data\Coordinates.java
 C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\data\Location.java
 C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\data\Movie.java
 C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\data\MpaaRating.java
 C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\data\Person.java
+C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\db\DBConnector.java
+C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\db\SchemaBootstrapper.java
 C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\Main.java
 C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\managers\CheckIDs.java
 C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\managers\CollectionGettable.java
@@ -31,3 +34,5 @@ C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\managers\impl\CommandM
 C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\managers\impl\FileManager.java
 C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\managers\impl\InputManager.java
 C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\managers\Saveable.java
+C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\model\User.java
+C:\Users\User\IdeaProjects\lab5\src\main\java\com\example\password\PasswordUtils.java

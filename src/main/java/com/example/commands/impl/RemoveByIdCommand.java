@@ -1,20 +1,21 @@
 package com.example.commands.impl;
 
 import com.example.commands.ParameterizedCommand;
-import com.example.data.Movie;
-import com.example.managers.impl.CollectionManager;
-import java.util.Iterator;
+import com.example.dao.MoviesDAO;
+import com.example.dao.UserDAO;
 
 public class RemoveByIdCommand implements ParameterizedCommand {
-    private final CollectionManager collectionManager;
+    private final MoviesDAO moviesDAO;
+    private final UserDAO userDAO;
 
-    public RemoveByIdCommand(CollectionManager collectionManager) {
-        this.collectionManager = collectionManager;
+    public RemoveByIdCommand(MoviesDAO moviesDAO, UserDAO userDAO) {
+        this.moviesDAO = moviesDAO;
+        this.userDAO = userDAO;
     }
 
     @Override
     public String description() {
-        return "remove_by_id id : удалить элемент из коллекции по его id";
+        return "remove_by_id id : удалить элемент из базы данных по его id (принадлежащий текущему пользователю)";
     }
 
     @Override
@@ -32,21 +33,13 @@ public class RemoveByIdCommand implements ParameterizedCommand {
 
         try {
             long id = Long.parseLong(argument.trim());
-            Iterator<Movie> iterator = collectionManager.getCollection().iterator();
-            boolean removed = false;
+            long userId = userDAO.getCurrentUser().getId();
+            boolean success = moviesDAO.removeById(id, userId);
 
-            while (iterator.hasNext()) {
-                Movie movie = iterator.next();
-                if (movie.getId() == id) {
-                    iterator.remove();
-                    removed = true;
-                    System.out.println("Элемент с ID " + id + " успешно удалён.");
-                    break;
-                }
-            }
-
-            if (!removed) {
-                System.out.println("Элемент с таким ID не найден.");
+            if (success) {
+                System.out.println("Элемент с ID " + id + " успешно удалён.");
+            } else {
+                System.out.println("Элемент с таким ID не найден или не принадлежит вам.");
             }
         } catch (NumberFormatException e) {
             System.out.println("Ошибка: ID должен быть числом.");
@@ -54,5 +47,4 @@ public class RemoveByIdCommand implements ParameterizedCommand {
             System.out.println("Произошла ошибка при удалении элемента: " + e.getMessage());
         }
     }
-
 }

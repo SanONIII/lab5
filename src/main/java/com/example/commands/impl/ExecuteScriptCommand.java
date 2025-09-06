@@ -3,6 +3,7 @@ package com.example.commands.impl;
 import com.example.commands.ParameterizedCommand;
 import com.example.managers.impl.CommandManager;
 import com.example.managers.impl.InputManager;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -49,6 +50,7 @@ public class ExecuteScriptCommand implements ParameterizedCommand {
             Scanner oldScanner = inputManager.getScanner(); // Сохраняем старый сканер
             Scanner scriptScanner = new Scanner(new File(canonicalPath)); // Новый сканер для скрипта
             inputManager.setScanner(scriptScanner); // Переключаем сканер на файл
+            inputManager.setInteractive(false); // <-- режим неинтерактивного ввода
 
             while (scriptScanner.hasNextLine()) {
                 String line = scriptScanner.nextLine().trim();
@@ -58,6 +60,7 @@ public class ExecuteScriptCommand implements ParameterizedCommand {
                 }
             }
 
+            inputManager.setInteractive(true); // <-- возвращаем интерактив
             inputManager.setScanner(oldScanner); // Возвращаем сканер обратно
             scriptScanner.close();
 

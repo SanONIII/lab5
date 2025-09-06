@@ -1,17 +1,15 @@
 package com.example.commands.impl;
 
 import com.example.commands.ParameterlessCommand;
-import com.example.data.Movie;
-import com.example.managers.CollectionGettable;
-import java.util.Comparator;
+import com.example.dao.MoviesDAO;
+
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class PrintFieldAscendingTotalBoxOfficeCommand implements ParameterlessCommand {
-    private final CollectionGettable collectionGetter;
+    private final MoviesDAO moviesDAO;
 
-    public PrintFieldAscendingTotalBoxOfficeCommand(CollectionGettable collectionGetter) {
-        this.collectionGetter = collectionGetter;
+    public PrintFieldAscendingTotalBoxOfficeCommand(MoviesDAO moviesDAO) {
+        this.moviesDAO = moviesDAO;
     }
 
     @Override
@@ -22,21 +20,16 @@ public class PrintFieldAscendingTotalBoxOfficeCommand implements ParameterlessCo
     @Override
     public void execute() {
         try {
-            List<Double> sortedBoxOffices = collectionGetter.getCollection().stream()
-                    .map(Movie::getTotalBoxOffice)
-                    .sorted(Comparator.naturalOrder())
-                    .collect(Collectors.toList());
-
+            List<Double> sortedBoxOffices = moviesDAO.fetchTotalBoxOfficesAscending();
             if (sortedBoxOffices.isEmpty()) {
-                System.out.println("Коллекция пуста. Нет данных для отображения.");
+                System.out.println("В базе нет фильмов для отображения.");
                 return;
             }
 
             System.out.println("Значения поля totalBoxOffice в порядке возрастания:");
             sortedBoxOffices.forEach(System.out::println);
         } catch (Exception e) {
-            System.out.println("Ошибка при сортировке и выводе totalBoxOffice: " + e.getMessage());
+            System.out.println("Ошибка при получении totalBoxOffice из базы: " + e.getMessage());
         }
     }
-
 }

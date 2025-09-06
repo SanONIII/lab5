@@ -1,9 +1,20 @@
 package com.example.data;
 
+import jakarta.persistence.*;
+
+@Embeddable
 public class Person {
+
+    @Column(name = "person_name", nullable = false)
     private final String name; //Поле не может быть null, Строка не может быть пустой
+
+    @Column(nullable = false)
     private final Integer weight; //Поле не может быть null, Значение поля должно быть больше 0
+
+    @Column(name = "passport_id", unique = true, length = 23)
     private final String passportID; //Значение этого поля должно быть уникальным, Длина строки не должна быть больше 23, Длина строки должна быть не меньше 8, Поле может быть null
+
+    @Embedded
     private final Location location; //Поле не может быть null
     public Person(String name, Integer weight, String passportID, Location location) {
         if(name == null || name.isBlank()) throw new IllegalArgumentException("name не может быть null или пустым");

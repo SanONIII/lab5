@@ -10,6 +10,7 @@ import java.util.Scanner;
 public class InputManager {
     private final CheckIDs checkIDs;
     private Scanner scanner;
+    private boolean interactive = true;
 
     public InputManager(CheckIDs checkIDs) {
         this.checkIDs = checkIDs;
@@ -24,25 +25,35 @@ public class InputManager {
         return scanner;
     }
 
+    public void setInteractive(boolean interactive) {
+        this.interactive = interactive;
+    }
+
+    public boolean isInteractive() {
+        return interactive;
+    }
+
     private String readLine(String prompt) {
         System.out.println(prompt);
         try {
             if (!scanner.hasNextLine()) {
+                if (!interactive) return null;
                 System.out.println("\nОбнаружено завершение ввода. Завершаем программу.");
                 System.exit(0);
             }
             return scanner.nextLine().trim();
         } catch (NoSuchElementException e) {
+            if (!interactive) return null;
             System.out.println("\nОбнаружено завершение ввода. Завершаем программу.");
             System.exit(0);
         }
-        return null; // недостижимый код, чтобы компилятор был доволен
+        return null;
     }
 
     public String getString(String prompt, boolean nullable) {
         while (true) {
             String input = readLine(prompt);
-            if (input.isEmpty() && nullable) {
+            if (input == null || (input.isEmpty() && nullable)) {
                 return null;
             }
             if (!nullable && input.isEmpty()) {
@@ -56,7 +67,7 @@ public class InputManager {
     public <T extends Number & Comparable<T>> T getNumber(String prompt, Class<T> type, T min, T max, boolean nullable) {
         while (true) {
             String input = readLine(prompt);
-            if (input.isEmpty() && nullable) {
+            if (input == null || (input.isEmpty() && nullable)) {
                 return null;
             }
             try {
@@ -91,6 +102,7 @@ public class InputManager {
     public <T extends Enum<T>> T getEnum(String prompt, Class<T> enumClass) {
         while (true) {
             String input = readLine(prompt);
+            if (input == null) return null;
             try {
                 return Enum.valueOf(enumClass, input.toUpperCase());
             } catch (IllegalArgumentException e) {

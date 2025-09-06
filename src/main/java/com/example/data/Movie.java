@@ -1,19 +1,42 @@
 package com.example.data;
 
+import jakarta.persistence.*;
+
 import java.time.Instant;
 import java.util.Date;
 
+@Entity
+@Table(name = "movies")
 public class Movie implements Comparable<Movie> {
     private static long nextId = 1;
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+
+    @Column(name = "movies_name", nullable = false)
     private final String name;
+
+    @Embedded
     private final Coordinates coordinates;
+
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(nullable = false, updatable = false)
     private Date creationDate;
+
+    @Column(nullable = false)
     private final Integer oscarsCount;
+
+    @Column(nullable = false)
     private final double totalBoxOffice;
+
     private final Double usaBoxOffice;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private final MpaaRating mpaaRating;
+
+    @Embedded
     private final Person operator;
 
     public Movie(String name, Coordinates coordinates, Integer oscarsCount,

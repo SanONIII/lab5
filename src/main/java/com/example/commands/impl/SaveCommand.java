@@ -3,15 +3,15 @@ package com.example.commands.impl;
 import com.example.commands.ParameterlessCommand;
 import com.example.managers.CollectionGettable;
 import com.example.managers.Saveable;
-import com.example.managers.impl.CollectionManager;
+
 import java.io.IOException;
 
 public class SaveCommand implements ParameterlessCommand {
     private final CollectionGettable collectionGettable;
     private final Saveable saveable;
 
-    public SaveCommand(CollectionManager collectionManager, Saveable saveable) {
-        this.collectionGettable = collectionManager;
+    public SaveCommand(CollectionGettable collectionGettable, Saveable saveable) {
+        this.collectionGettable = collectionGettable;
         this.saveable = saveable;
     }
 
@@ -29,5 +29,4 @@ public class SaveCommand implements ParameterlessCommand {
             System.out.println("Ошибка при сохранении коллекции: " + e.getMessage());
         }
     }
-
 }

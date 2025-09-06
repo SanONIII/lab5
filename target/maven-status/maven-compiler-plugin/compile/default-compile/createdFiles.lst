@@ -1,5 +1,6 @@
 com\example\commands\impl\MinByCoordinatesCommand.class
 com\example\data\Coordinates.class
+com\example\db\DBConnector.class
 com\example\Main.class
 com\example\managers\impl\CommandManager.class
 com\example\managers\Creatable.class
@@ -13,16 +14,20 @@ com\example\managers\impl\CollectionManager.class
 com\example\managers\Saveable.class
 com\example\managers\impl\InputManager.class
 com\example\managers\impl\FileManager.class
+com\example\model\User.class
 com\example\commands\impl\RemoveGreaterCommand.class
+com\example\db\SchemaBootstrapper.class
 com\example\commands\ParameterizedCommand.class
 com\example\commands\impl\SaveCommand.class
 com\example\commands\impl\AddIfMinCommand.class
 com\example\commands\impl\RemoveLowerCommand.class
 com\example\commands\impl\InfoCommand.class
+com\example\dao\MoviesDAO.class
 com\example\commands\impl\HelpCommand.class
 com\example\data\Location.class
 com\example\commands\impl\ShowCommand.class
 com\example\managers\CheckIDs.class
+com\example\password\PasswordUtils.class
 com\example\data\Person.class
 com\example\commands\impl\PrintFieldAscendingTotalBoxOfficeCommand.class
 com\example\data\Movie.class

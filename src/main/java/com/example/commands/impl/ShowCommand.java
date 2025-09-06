@@ -1,28 +1,30 @@
 package com.example.commands.impl;
 
 import com.example.commands.ParameterlessCommand;
-import com.example.managers.impl.CollectionManager;
+import com.example.managers.CollectionGettable;
+import com.example.data.Movie;
 
 public class ShowCommand implements ParameterlessCommand {
-    private final CollectionManager collectionManager;
+    private final CollectionGettable collectionGettable;
 
-    public ShowCommand(CollectionManager collectionManager) {
-        this.collectionManager = collectionManager;
+    public ShowCommand(CollectionGettable collectionGettable) {
+        this.collectionGettable = collectionGettable;
     }
 
     @Override
     public String description() {
-        return "show - вывести все элементы коллекции";
+        return "show : вывести все элементы коллекции";
     }
 
     @Override
     public void execute() {
-        if (collectionManager.getCollection().isEmpty()) {
+        if (collectionGettable.getCollection().isEmpty()) {
             System.out.println("Коллекция пуста.");
         } else {
             System.out.println("Все элементы коллекции:");
-            collectionManager.getCollection().forEach(System.out::println);
+            for (Movie movie : collectionGettable.getCollection()) {
+                System.out.println(movie);
+            }
         }
     }
-
 }

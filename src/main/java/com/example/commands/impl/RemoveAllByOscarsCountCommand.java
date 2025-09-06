@@ -1,20 +1,21 @@
 package com.example.commands.impl;
 
 import com.example.commands.ParameterizedCommand;
-import com.example.data.Movie;
-import com.example.managers.CollectionGettable;
-import java.util.LinkedList;
+import com.example.dao.MoviesDAO;
+import com.example.dao.UserDAO;
 
 public class RemoveAllByOscarsCountCommand implements ParameterizedCommand {
-    private final CollectionGettable collectionGettable;
+    private final MoviesDAO moviesDAO;
+    private final UserDAO userDAO;
 
-    public RemoveAllByOscarsCountCommand(CollectionGettable collectionGettable) {
-        this.collectionGettable = collectionGettable;
+    public RemoveAllByOscarsCountCommand(MoviesDAO moviesDAO, UserDAO userDAO) {
+        this.moviesDAO = moviesDAO;
+        this.userDAO = userDAO;
     }
 
     @Override
     public String description() {
-        return "remove_all_by_oscars_count oscarsCount : удалить из коллекции все элементы, значение поля oscarsCount которого эквивалентно заданному";
+        return "remove_all_by_oscars_count oscarsCount : удалить из БД все фильмы пользователя с заданным количеством Оскаров";
     }
 
     @Override
@@ -37,17 +38,16 @@ public class RemoveAllByOscarsCountCommand implements ParameterizedCommand {
         }
 
         try {
-            LinkedList<Movie> collection = collectionGettable.getCollection();
-            boolean removed = collection.removeIf(movie -> movie.getOscarsCount().equals(targetCount));
+            long userId = userDAO.getCurrentUser().getId();
+            int removed = moviesDAO.removeAllByOscarsCount(userId, targetCount);
 
-            if (removed) {
-                System.out.println("Элементы с количеством Оскаров " + targetCount + " удалены.");
+            if (removed > 0) {
+                System.out.println("Удалено фильмов: " + removed);
             } else {
-                System.out.println("Нет элементов с количеством Оскаров " + targetCount + ".");
+                System.out.println("Нет фильмов с заданным количеством Оскаров.");
             }
         } catch (Exception e) {
-            System.out.println("Ошибка при удалении элементов: " + e.getMessage());
+            System.out.println("Ошибка при удалении фильмов: " + e.getMessage());
         }
     }
-
 }

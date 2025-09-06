@@ -1,18 +1,23 @@
 package com.example.commands.impl;
 
 import com.example.commands.ParameterlessCommand;
+import com.example.dao.MoviesDAO;
 import com.example.data.Movie;
-import com.example.managers.CollectionGettable;
 import com.example.managers.Creatable;
-import java.util.LinkedList;
+import com.example.model.User;
+import com.example.dao.UserDAO;
+
+import java.util.List;
 
 public class RemoveLowerCommand implements ParameterlessCommand {
-    private final CollectionGettable collectionGettable;
+    private final MoviesDAO moviesDAO;
     private final Creatable creatable;
+    private final UserDAO userDAO;
 
-    public RemoveLowerCommand(CollectionGettable collectionGettable, Creatable creatable) {
-        this.collectionGettable = collectionGettable;
+    public RemoveLowerCommand(MoviesDAO moviesDAO, Creatable creatable, UserDAO userDAO) {
+        this.moviesDAO = moviesDAO;
         this.creatable = creatable;
+        this.userDAO = userDAO;
     }
 
     @Override
@@ -22,19 +27,36 @@ public class RemoveLowerCommand implements ParameterlessCommand {
 
     @Override
     public void execute() {
-        try {
-            Movie referenceMovie = creatable.createElement();
-            LinkedList<Movie> collection = collectionGettable.getCollection();
+        User user = userDAO.getCurrentUser();
+        if (user == null) {
+            System.out.println("Ошибка: пользователь не авторизован.");
+            return;
+        }
 
-            boolean removed = collection.removeIf(movie -> movie.compareTo(referenceMovie) < 0);
-            if (removed) {
-                System.out.println("Элементы, меньшие заданного, удалены из коллекции.");
+        try {
+            Movie reference = creatable.createElement();
+            if (reference == null) {
+                System.out.println("Ошибка: не удалось создать опорный элемент.");
+                return;
+            }
+
+            List<Movie> userMovies = moviesDAO.fetchAllByUser(user.getId());
+            int deletedCount = 0;
+
+            for (Movie movie : userMovies) {
+                if (movie.compareTo(reference) < 0) {
+                    boolean success = moviesDAO.deleteByIdAndUser(movie.getId(), user.getId());
+                    if (success) deletedCount++;
+                }
+            }
+
+            if (deletedCount > 0) {
+                System.out.println("Удалено элементов: " + deletedCount);
             } else {
                 System.out.println("Нет элементов, меньших заданного.");
             }
         } catch (Exception e) {
-            System.out.println("Ошибка при удалении элементов: " + e.getMessage());
+            System.out.println("Ошибка при удалении: " + e.getMessage());
         }
     }
-
 }
